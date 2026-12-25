@@ -1,0 +1,128 @@
+CATATAN STRUKTUR CHOKI LABS
+===========================
+
+1. GAMBARAN BESAR
+-----------------
+Choki Labs punya dua bagian:
+- api : backend (Python, FastAPI). Menyediakan data dan logika.
+- web : frontend (Next.js). Tampilan yang dilihat pengunjung.
+
+Bentuk backend: modular monolith, artinya SATU aplikasi backend
+yang fiturnya dipisah per folder.
+
+Alur:
+Browser -> web (page.tsx) -> api (router.py -> service.py) -> data
+
+
+2. STRUKTUR FOLDER
+------------------
+choki-labs/
+|-- api/
+|   |-- app/
+|   |   |-- __init__.py
+|   |   |-- main.py
+|   |   |-- core/
+|   |   |   |-- __init__.py
+|   |   |   `-- config.py
+|   |   `-- modules/
+|   |       |-- __init__.py
+|   |       `-- portfolio/
+|   |           |-- __init__.py
+|   |           |-- router.py
+|   |           |-- schemas.py
+|   |           `-- service.py
+|   |-- .venv/
+|   |-- .env.example
+|   `-- requirements.txt
+|-- web/
+|   |-- public/
+|   |-- src/app/
+|   |   |-- layout.tsx
+|   |   |-- page.tsx
+|   |   `-- globals.css
+|   |-- .env.local
+|   |-- package.json
+|   |-- package-lock.json
+|   `-- tsconfig.json
+|-- docs/
+|-- .gitignore
+`-- README.md
+
+
+3. FOLDER DAN FILE UTAMA
+------------------------
+api/          Backend.
+web/          Frontend.
+docs/         Dokumentasi, termasuk master plan.
+.gitignore    Daftar file yang tidak disimpan ke Git.
+README.md     Penjelasan project dan cara menjalankan.
+
+
+4. ISI FOLDER API
+-----------------
+app/main.py         Pintu masuk backend. Semua router didaftarkan di sini.
+app/core/config.py  Membaca pengaturan dari file .env.
+app/modules/        Tempat fitur. Satu fitur = satu folder.
+router.py           Alamat endpoint, contoh: /api/projects.
+schemas.py          Bentuk data, contoh: project punya id, title, description.
+service.py          Logika, contoh: mengambil daftar project.
+__init__.py         Penanda folder sebagai package Python. Boleh kosong.
+.venv/              Library Python khusus project ini. Tidak di-commit.
+.env.example        Contoh isi .env tanpa password asli.
+requirements.txt    Daftar library Python yang perlu di-install.
+
+
+5. ISI FOLDER WEB
+-----------------
+public/             Gambar, ikon, dan file statis lain.
+src/app/            Halaman website. Subfolder berisi page.tsx = satu alamat.
+layout.tsx          Kerangka pembungkus semua halaman.
+page.tsx            Halaman utama (/).
+globals.css         Style untuk seluruh website.
+.env.local          Alamat API. Tidak di-commit.
+package.json        Daftar library dan perintah (scripts).
+                    dependencies    = dipakai aplikasi.
+                    devDependencies = alat bantu saat development.
+package-lock.json   Versi library yang persis terpasang. Di-commit.
+tsconfig.json       Pengaturan TypeScript.
+node_modules/       Hasil install library. Dibuat otomatis, tidak di-commit.
+
+
+6. CARA MENJALANKAN (dua terminal PowerShell)
+---------------------------------------------
+Terminal 1, API:
+    cd D:\choki-labs\api
+    .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+    Buka: http://localhost:8000/docs
+
+Terminal 2, web:
+    cd D:\choki-labs\web
+    npm.cmd run dev
+    Buka: http://localhost:3000
+
+Berhenti: tekan Ctrl+C di terminal.
+
+
+7. PERINTAH GIT
+---------------
+git status                  Melihat file apa saja yang berubah.
+git add -A                  Memilih semua perubahan untuk disimpan.
+git commit -m "pesan"       Menyimpan perubahan dengan keterangan.
+git log --oneline           Melihat riwayat commit.
+
+Urutan biasa: git status -> git add -A -> git commit
+
+
+8. KALAU MAU TAMBAH FITUR (contoh: blog)
+----------------------------------------
+1. Buat folder api/app/modules/blog/.
+2. Isi __init__.py, router.py, schemas.py, service.py.
+3. Daftarkan router-nya di app/main.py.
+4. Buat halaman web/src/app/blog/page.tsx.
+
+
+9. NANTI (DATABASE)
+-------------------
+core/database.py    Koneksi ke PostgreSQL.
+models.py           Bentuk tabel, ada di tiap modul.
+alembic/            Riwayat perubahan struktur tabel.
