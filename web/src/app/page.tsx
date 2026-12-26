@@ -1,9 +1,9 @@
-import { getProjects } from "../../lib/api";
-// import Navbar from "../components/layout/navbar";
-import Header from "../components/layout/Header";
+import HeroSection from "@/components/shadcn-studio/blocks/hero-section-44/hero-section-44";
 
-export default async function Home() {
+export default function Home() {
   return (
-    <h1>Choki Labs</h1>
+    <main>
+      <HeroSection />
+    </main>
   );
 }

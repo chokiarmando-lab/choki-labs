@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Bricolage_Grotesque, Source_Sans_3, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Source_Sans_3,
+  JetBrains_Mono,
+} from "next/font/google";
 import Header from "../components/layout/Header";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn(heading.variable, body.variable, mono.variable)}>
+    <html
+      lang="en"
+      className={cn(heading.variable, body.variable, mono.variable)}
+    >
       <body className="bg-background text-foreground font-sans antialiased">
         <Header />
         {children}
