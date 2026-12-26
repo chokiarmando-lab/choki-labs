@@ -1,0 +1,1 @@
+Next.js Frontend -> FastAPI Backend -> Database Session -> SQLAlchemy Engine -> PostgreSQL 19 -> Database: choki_labs

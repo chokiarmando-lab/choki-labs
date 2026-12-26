@@ -1,8 +1,9 @@
-export default function Home() {
+import { getProjects } from "../../lib/api";
+// import Navbar from "../components/layout/navbar";
+import Header from "../components/layout/Header";
+
+export default async function Home() {
   return (
-    <main>
-      <h1>Choki Labs</h1>
-      <p>Data Science, Machine Learning, and Financial Analysis.</p>
-    </main>
+    <h1>Choki Labs</h1>
   );
 }

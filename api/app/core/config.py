@@ -5,6 +5,7 @@ class Settings(BaseSettings):
     APP_NAME: str = "Choki Labs API"
     APP_VERSION: str = "0.1.0"
     API_PREFIX: str = "/api"
+    DATABASE_URL: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
